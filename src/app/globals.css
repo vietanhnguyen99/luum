@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme inline {
+  --color-alabaster: #FAF9F6;
+  --color-warm-stone: #F3F2EE;
+  --color-pure-white: #FFFFFF;
+  --color-slate-deep: #111827;
+  --color-slate-mid: #1E293B;
+  --color-slate-muted: #64748B;
+  --color-luum-blue: #0E4C92;
+  --color-luum-blue-hover: #0A3B73;
+  --color-luum-cyan: #00A8CC;
+  --color-hairline: #E5E7EB;
+
+  --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background-color: #FAF9F6;
+    color: #111827;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.lenis {
+    scroll-behavior: auto !important;
+    scroll-padding-top: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: #FAF9F6;
+    color: #111827;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(14, 76, 146, 0.14);
+    color: #0E4C92;
+  }
+}
+
+/* Editorial architectural grid utilities */
+.editorial-heading {
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.hairline-grid {
+  border-color: #E5E7EB;
+}
+
+@keyframes client-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.client-marquee-track {
+  animation: client-marquee linear infinite;
+  will-change: transform;
+}
+
+.client-marquee-track-reverse {
+  animation-direction: reverse;
+}
+
+@media (hover: hover) {
+  a[href]:active,
+  button:not(:disabled):active {
+    scale: 0.985;
+  }
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF9F6;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
